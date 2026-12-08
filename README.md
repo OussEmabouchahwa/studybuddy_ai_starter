@@ -1,62 +1,108 @@
 # StudyBuddy
 
-A Flutter + Firebase app that lets students organize notes by subject and study them with AI: summaries, quizzes and flashcards.
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)
+![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
 
-This repository is also a **ready-to-use AI-assisted development kit**: the same files steer Antigravity, Claude Code, Cursor, Codex, Copilot, OpenCode, Kilo and Cline.
+StudyBuddy is a Flutter mobile app that helps students organize their course notes by subject and study them with AI: summaries, quizzes and flashcards. The backend is Firebase (Authentication, Cloud Firestore and AI Logic with Gemini).
 
-## Start here
+## Screenshots
 
-| I want to… | Open |
+| Sign in | Form validation |
+|:---:|:---:|
+| <img src="docs/screenshots/login.jpg" width="260" alt="Sign-in screen with email and password fields"> | <img src="docs/screenshots/login-validation.jpg" width="260" alt="Sign-in screen showing required-field errors"> |
+
+## Features
+
+| Feature | Status |
 |---|---|
-| Understand the app | `docs/product/overview.md` → `docs/product/features.md` |
-| Understand the code structure | `docs/architecture.md` |
-| See what to build, feature by feature | `docs/specs/` |
-| Understand spec vs rules vs skills vs MCP | `docs/ai/ecosystem.md` ← **read this first if you're lost** |
-| Set up my AI tool | `docs/ai/tool-setup.md` |
-| Connect MCP servers | `docs/ai/mcp.md` |
-| Install skills | `docs/ai/skills-catalog.md` |
-| Know what to type to the agent | `docs/prompts/` |
+| Sign in with email and password (Firebase Auth) | ✅ Done |
+| Form validation and show/hide password | ✅ Done |
+| Clear error messages (wrong credentials, no connection, too many attempts) | ✅ Done |
+| Register and user profile in Firestore | 🔜 Next |
+| Forgot password | 🔜 Next |
+| Subjects and notes | 🗓️ Planned |
+| AI summaries, quizzes and flashcards (Gemini) | 🗓️ Planned |
 
-## Repository map (AI kit)
+Each feature is described in [`docs/specs/`](docs/specs/), with its acceptance criteria.
 
-```
-AGENTS.md                  ← always loaded by every agent: the project's instructions
-CLAUDE.md                  ← one line: @AGENTS.md (bridge for Claude Code)
-.agents/
-  rules/                   ← constraints per topic (architecture, state, testing, firebase)
-  skills/                  ← installed from skills.sh (not hand-written)
-.claude/skills/            ← same skills, linked for Claude Code and Cline
-docs/
-  product/                 ← overview + features (the "why" and "what")
-  architecture.md          ← Lite Clean + Cubit, folders, data model
-  specs/                   ← one spec per feature + _template.md (the contract)
-  prompts/                 ← 01 bootstrap · 02 write spec · 03 implement · 04 review
-  ai/                      ← how the AI ecosystem works and how to set up each tool
-```
+## Tech stack
 
-## Quick start
+- **Flutter** and **Dart 3**
+- **Firebase Authentication**: email and password sign-in
+- **Cloud Firestore**: user data (`users/{uid}/subjects/{subjectId}/notes/{noteId}`)
+- **Firebase AI Logic** (Gemini): study tools, planned
+
+## Getting started
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel)
+- A [Firebase](https://console.firebase.google.com) project with **Authentication → Email/Password** enabled
+- [Firebase CLI](https://firebase.google.com/docs/cli) and [FlutterFire CLI](https://firebase.google.com/docs/flutter/setup)
+
+### Installation
 
 ```bash
-git clone <repo-url> && cd studybuddy
+git clone https://github.com/OussEmabouchahwa/studybuddy_ai_starter.git
+cd studybuddy_ai_starter
 flutter pub get
-flutterfire configure            # connects your own Firebase project
-# install the skills listed by your teacher (docs/ai/skills-catalog.md)
-# configure MCP for your tool (docs/ai/mcp.md)
-flutter analyze && flutter test
 ```
 
-Then open your agent at the project root, run the check prompt from `docs/ai/tool-setup.md`, and follow the loop:
+### Connect your Firebase project
+
+The Firebase configuration files are not committed. Generate them for your own project:
+
+```bash
+firebase login
+flutterfire configure
+```
+
+This creates `lib/firebase_options.dart` and `android/app/google-services.json`.
+
+### Run
+
+```bash
+flutter run              # Android emulator or device
+flutter run -d chrome    # web
+```
+
+To try the sign-in, add a user in the Firebase console under **Authentication → Users → Add user**.
+
+## Tests
+
+```bash
+flutter analyze
+flutter test
+```
+
+The widget tests cover the sign-in screen: initial render, required fields, email format, and the show/hide password button.
+
+## Project structure
 
 ```
-spec ─► prompt 03 (plan) ─► approve ─► tests + code ─► analyze/test ─► prompt 04 (review) ─► PR
+lib/
+├── main.dart                  # Firebase initialization and app entry point
+├── firebase_options.dart      # generated by flutterfire configure (not committed)
+└── login_feature/
+    └── login_page.dart        # sign-in screen
+test/
+└── widget_test.dart           # sign-in screen tests
+docs/
+├── product/                   # product overview and features
+├── architecture.md            # target architecture and data model
+├── specs/                     # one spec per feature, with acceptance criteria
+└── screenshots/               # images used in this README
 ```
 
-## Firebase AI Logic: App Check
+## Roadmap
 
-The AI features need **App Check**. In development, use the debug provider and register the debug token printed in your logs in the Firebase console (*App Check → Apps → Manage debug tokens*). Without it, AI calls fail.
+1. Register screen that writes the user profile to Firestore
+2. Forgot password
+3. Subjects and notes (create, edit, delete)
+4. AI study tools: summary, quiz and flashcards
 
-## Ground rules
+## Author
 
-1. No code without a spec. Your own idea? Use prompt 02 first.
-2. The agent proposes, you approve. You are responsible for every line you push.
-3. `flutter analyze` clean and `flutter test` green before every PR.
+**Oussema Bouchahwa** ([@OussEmabouchahwa](https://github.com/OussEmabouchahwa))

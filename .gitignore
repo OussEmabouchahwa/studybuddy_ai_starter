@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase config: each developer runs `flutterfire configure` for their own project
+lib/firebase_options.dart
+android/app/google-services.json
+firebase.json
